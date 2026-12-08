@@ -2,10 +2,6 @@
 
 A collection of diagrams and presentation materials developed by [Dan Friedman](https://www.linkedin.com/in/difriedman/) to help explain **Microsoft Fabric** and **Power BI** concepts. These are designed to support workshops, customer conversations, internal enablement sessions, and self-guided learning.
 
-## What's inside
-
-All diagrams are authored in [Excalidraw](https://excalidraw.com/) and stored as `.excalidraw` JSON files. You can open them directly at [excalidraw.com](https://excalidraw.com/) (File → Open) or with the [Excalidraw VS Code extension](https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor).
-
 ### Fabric overview
 
 | Preview                                                                                                                                                                                              | Diagram                                                          | Description                                                                          |
@@ -36,15 +32,14 @@ All diagrams are authored in [Excalidraw](https://excalidraw.com/) and stored as
 | <a href="diagrams/previews/Fabric%20costs%20explainer.png"><img src="diagrams/previews/Fabric%20costs%20explainer.png" alt="Fabric costs explainer preview" width="160" loading="lazy" decoding="async"></a>                    | [Fabric costs explainer](diagrams/Fabric%20costs%20explainer.excalidraw) | How Fabric capacity, consumption, and billing fit together. |
 | <a href="diagrams/previews/Fabric%20and%20Power%20BI%20Licensing%20explainer.png"><img src="diagrams/previews/Fabric%20and%20Power%20BI%20Licensing%20explainer.png" alt="Fabric and Power BI Licensing explainer preview" width="160" loading="lazy" decoding="async"></a> | [Fabric and Power BI Licensing](diagrams/Fabric%20and%20Power%20BI%20Licensing%20explainer.excalidraw) | How Fabric capacity and Power BI licensing options relate across creators and consumers. |
 
-> Preview images live in [diagrams/previews/](diagrams/previews/). See that folder's [README](diagrams/previews/README.md) for export conventions.
-
 ## How to use
 
+All diagrams are authored in [Excalidraw](https://excalidraw.com/) and stored as `.excalidraw` JSON files.
+
 - **View on the site**: Preview cards render from the `.excalidraw` source. Select a card for a full-size, read-only viewer with touch-friendly zoom and pan.
-- **View or edit**: Open any `.excalidraw` file in the Excalidraw web app or VS Code extension.
 - **Download source**: Use the source link on a diagram card to save its `.excalidraw` file for editing.
-- **Export**: From Excalidraw, export to PNG, SVG, or PDF for use in slide decks, docs, or wikis.
-- **Embed**: Excalidraw SVG exports work well in Markdown, Loop, and PowerPoint.
+- **View or edit**: Open any `.excalidraw` file in the Excalidraw web app or VS Code extension.
+- **Export**: From Excalidraw, export to PNG or SVG for use in slide decks or other docs.
 
 ## Changelog
 
@@ -52,7 +47,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a history of additions and changes.
 
 ## Contributing / feedback
 
-These are living documents — if you spot something inaccurate or have suggestions, feel free to open an issue or PR.
+These are living documents — if you spot something inaccurate or have suggestions, feel free to open an [issue](https://github.com/difriedman/explainers/issues) or [PR](https://github.com/difriedman/explainers/pulls).
 
 ## License
 
