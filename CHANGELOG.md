@@ -5,9 +5,11 @@ A running log of notable additions and changes to this repository. Newest entrie
 ## 2026-12-08
 
 ### Added
-- Responsive gallery-style homepage that reuses the README catalog and existing preview images, with lazy loading.
+- Responsive README-driven gallery with lazy Excalidraw previews and a full-size, read-only viewer.
+- Theme-rendered Changelog and License pages.
 
 ### Updated
+- README and preview guidance for browser-based diagram viewing and optional PNG fallbacks.
 - Fabric costs explainer with on-demand and F0 cost details.
 
 ## 2026-12-07

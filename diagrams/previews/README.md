@@ -1,6 +1,6 @@
 # Diagram previews
 
-PNG exports of each `.excalidraw` source in the parent folder. These are referenced from the top-level [README](../../README.md) so visitors can preview diagrams without opening Excalidraw.
+PNG fallbacks for the top-level [README](../../README.md), which GitHub displays outside the published site. The published gallery renders previews and full-size diagrams directly from each `.excalidraw` source, so updating a diagram does not require exporting a PNG for the site.
 
 ## Export conventions
 
@@ -15,4 +15,4 @@ PNG exports of each `.excalidraw` source in the parent folder. These are referen
 2. **Export image** (top-left menu) → PNG, scale 2x, background ✅.
 3. Save into this folder using the matching name.
 
-After updating a source diagram, re-export the PNG so the README preview stays in sync.
+To refresh the GitHub README preview after updating a source diagram, optionally re-export its PNG using the steps above. The published gallery does not depend on these exports.

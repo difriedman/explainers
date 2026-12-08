@@ -1,0 +1,10 @@
+---
+layout: default
+title: Changelog
+description: A history of notable additions and updates to the explainers.
+---
+<div class="readme-content document-page">
+{% capture changelog_content %}{% include_relative CHANGELOG.md %}{% endcapture %}
+{{ changelog_content | markdownify }}
+<p class="document-return"><a href="{{ '/' | relative_url }}">Back to all explainers</a></p>
+</div>

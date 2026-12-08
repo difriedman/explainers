@@ -180,6 +180,44 @@ body {
   object-fit: contain;
 }
 
+.excalidraw-preview {
+  display: grid;
+  width: 100%;
+  height: 13rem;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+}
+
+.excalidraw-preview[aria-busy="true"]::after {
+  color: var(--muted);
+  content: "Rendering preview...";
+  font-size: 0.85rem;
+}
+
+.excalidraw-preview svg,
+.excalidraw-preview img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.diagram-preview-error {
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.diagram-source-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .readme-content td:nth-child(2) {
   order: 2;
   padding: 1.1rem 1.15rem 0.25rem;
@@ -216,10 +254,98 @@ body {
   color: var(--muted);
 }
 
+.license-text {
+  overflow-x: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.document-return {
+  margin-top: 2rem;
+}
+
 .readme-content a:focus-visible,
-.page-header a:focus-visible {
+.page-header a:focus-visible,
+.diagram-viewer a:focus-visible {
   outline: 3px solid #e8a43a;
   outline-offset: 3px;
+}
+
+.diagram-viewer {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #fff;
+}
+
+.diagram-viewer-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.diagram-viewer-back,
+.diagram-viewer-source {
+  flex: 0 0 auto;
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.diagram-viewer-header h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diagram-viewer-canvas {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.diagram-viewer-canvas > * {
+  height: 100%;
+}
+
+.diagram-viewer-status {
+  position: fixed;
+  z-index: 1001;
+  top: 50%;
+  left: 50%;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1rem 1.25rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(19, 34, 56, 0.12);
+  color: var(--ink);
+  text-align: center;
+}
+
+.diagram-viewer-status[hidden] {
+  display: none;
 }
 
 .site-footer {
@@ -249,6 +375,20 @@ body {
   .readme-content td:first-child img {
     height: 12rem;
     min-height: 12rem;
+  }
+
+  .excalidraw-preview {
+    height: 12rem;
+  }
+
+  .diagram-viewer-header {
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .diagram-viewer-back,
+  .diagram-viewer-source {
+    font-size: 0.8rem;
   }
 }
 

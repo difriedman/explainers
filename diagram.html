@@ -1,0 +1,32 @@
+---
+layout: default
+title: Diagram viewer
+description: View an explainer diagram in your browser.
+---
+<link
+  rel="stylesheet"
+  href="https://esm.sh/@excalidraw/excalidraw@0.18.0/dist/dev/index.css"
+/>
+<script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19.0.0",
+      "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+      "react-dom": "https://esm.sh/react-dom@19.0.0",
+      "react-dom/": "https://esm.sh/react-dom@19.0.0/"
+    }
+  }
+</script>
+<div class="diagram-viewer">
+  <header class="diagram-viewer-header">
+    <a class="diagram-viewer-back" href="./">All explainers</a>
+    <h1 id="diagram-title">Loading diagram</h1>
+    <a id="diagram-source" class="diagram-viewer-source" hidden>Download source</a>
+  </header>
+  <div id="excalidraw-root" class="diagram-viewer-canvas"></div>
+  <p id="viewer-status" class="diagram-viewer-status" role="status">Loading diagram...</p>
+</div>
+<script
+  type="module"
+  src="{{ '/assets/js/excalidraw-viewer.js' | relative_url }}"
+></script>

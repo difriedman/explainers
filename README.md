@@ -40,7 +40,9 @@ All diagrams are authored in [Excalidraw](https://excalidraw.com/) and stored as
 
 ## How to use
 
+- **View on the site**: Preview cards render from the `.excalidraw` source. Select a card for a full-size, read-only viewer with touch-friendly zoom and pan.
 - **View or edit**: Open any `.excalidraw` file in the Excalidraw web app or VS Code extension.
+- **Download source**: Use the source link on a diagram card to save its `.excalidraw` file for editing.
 - **Export**: From Excalidraw, export to PNG, SVG, or PDF for use in slide decks, docs, or wikis.
 - **Embed**: Excalidraw SVG exports work well in Markdown, Loop, and PowerPoint.
 

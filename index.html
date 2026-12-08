@@ -5,5 +5,7 @@ description: Visual guides to Microsoft Fabric and Power BI.
 ---
 <div class="readme-content" id="gallery">
 {% capture readme_content %}{% include_relative README.md %}{% endcapture %}
+{% assign readme_content = readme_content | replace: '](CHANGELOG.md)', '](changelog.html)' | replace: '](LICENSE)', '](license.html)' %}
 {{ readme_content | markdownify }}
 </div>
+<script type="module" src="{{ '/assets/js/excalidraw-gallery.js' | relative_url }}"></script>
