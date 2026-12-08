@@ -22,9 +22,13 @@ description: View an explainer diagram in your browser.
     <a class="diagram-viewer-back" href="./">All explainers</a>
     <h1 id="diagram-title">Loading diagram</h1>
     <a id="diagram-source" class="diagram-viewer-source" hidden>Download source</a>
+    <button id="copy-diagram-link" class="diagram-viewer-share" type="button" hidden>
+      Copy link
+    </button>
   </header>
   <div id="excalidraw-root" class="diagram-viewer-canvas"></div>
   <p id="viewer-status" class="diagram-viewer-status" role="status">Loading diagram...</p>
+  <p id="share-status" class="diagram-share-status" role="status" aria-live="polite" hidden></p>
 </div>
 <script
   type="module"

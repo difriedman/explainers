@@ -1,9 +1,124 @@
 import { fetchScene, renderSceneSvg } from "./excalidraw-runtime.js";
 
 const viewerPath = "diagram.html";
+const gallery = document.querySelector(".readme-content");
 const previews = [];
 const pendingPreviews = [];
 let renderingPreview = false;
+
+const categories = Array.from(gallery.querySelectorAll("h3"))
+  .map((heading) => {
+    const table = heading.nextElementSibling;
+    if (table?.tagName !== "TABLE") {
+      return null;
+    }
+
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+    const name = heading.textContent.trim();
+    rows.forEach((row) => {
+      row.dataset.searchText = `${name} ${row.textContent}`.toLocaleLowerCase();
+    });
+
+    return { heading, name, table, rows };
+  })
+  .filter(Boolean);
+
+const totalDiagrams = categories.reduce(
+  (count, category) => count + category.rows.length,
+  0,
+);
+
+if (categories.length) {
+  const toolbar = document.createElement("section");
+  toolbar.className = "gallery-tools";
+  toolbar.setAttribute("aria-label", "Find and filter explainers");
+
+  const searchLabel = document.createElement("label");
+  searchLabel.htmlFor = "diagram-search";
+  searchLabel.textContent = "Search diagrams";
+
+  const searchInput = document.createElement("input");
+  searchInput.id = "diagram-search";
+  searchInput.type = "search";
+  searchInput.placeholder = "Search titles and descriptions";
+  searchInput.autocomplete = "off";
+
+  const filterGroup = document.createElement("div");
+  filterGroup.className = "category-filters";
+  filterGroup.setAttribute("role", "group");
+  filterGroup.setAttribute("aria-label", "Filter by category");
+
+  const resultCount = document.createElement("p");
+  resultCount.className = "gallery-result-count";
+  resultCount.setAttribute("role", "status");
+  resultCount.setAttribute("aria-live", "polite");
+
+  const emptyMessage = document.createElement("p");
+  emptyMessage.className = "gallery-empty-state";
+  emptyMessage.textContent = "No diagrams match your search.";
+  emptyMessage.hidden = true;
+
+  const filterButtons = [];
+  let selectedCategory = "";
+
+  function addFilterButton(label, category) {
+    const button = document.createElement("button");
+    button.className = "category-filter";
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(category === selectedCategory));
+    button.addEventListener("click", () => {
+      selectedCategory = category;
+      filterButtons.forEach((filter) => {
+        filter.button.setAttribute(
+          "aria-pressed",
+          String(filter.category === selectedCategory),
+        );
+      });
+      updateResults();
+    });
+    filterGroup.append(button);
+    filterButtons.push({ button, category });
+  }
+
+  function updateResults() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+
+    for (const category of categories) {
+      let categoryCount = 0;
+      for (const row of category.rows) {
+        const matchesCategory =
+          !selectedCategory || selectedCategory === category.name;
+        const matchesQuery =
+          !query || row.dataset.searchText.includes(query);
+        row.hidden = !(matchesCategory && matchesQuery);
+        if (!row.hidden) {
+          categoryCount += 1;
+        }
+      }
+
+      category.heading.hidden = categoryCount === 0;
+      category.table.hidden = categoryCount === 0;
+      visibleCount += categoryCount;
+    }
+
+    resultCount.textContent = `Showing ${visibleCount} of ${totalDiagrams} diagrams`;
+    emptyMessage.hidden = visibleCount > 0;
+  }
+
+  addFilterButton("All categories", "");
+  categories.forEach((category) => addFilterButton(category.name, category.name));
+  searchInput.addEventListener("input", updateResults);
+
+  const searchField = document.createElement("div");
+  searchField.className = "gallery-search";
+  searchField.append(searchLabel, searchInput);
+
+  toolbar.append(searchField, filterGroup, resultCount, emptyMessage);
+  gallery.insertBefore(toolbar, categories[0].heading);
+  updateResults();
+}
 
 for (const row of document.querySelectorAll(".readme-content tbody tr")) {
   const previewLink = row.querySelector("td:first-child a");

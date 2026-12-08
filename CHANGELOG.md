@@ -6,6 +6,7 @@ A running log of notable additions and changes to this repository. Newest entrie
 
 ### Added
 - Responsive README-driven gallery with lazy Excalidraw previews and a full-size, read-only viewer.
+- Gallery search and category filters, plus a copy-link action in the diagram viewer.
 - Theme-rendered Changelog and License pages.
 
 ### Updated

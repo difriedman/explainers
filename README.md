@@ -37,6 +37,8 @@ A collection of diagrams and presentation materials developed by [Dan Friedman](
 All diagrams are authored in [Excalidraw](https://excalidraw.com/) and stored as `.excalidraw` JSON files.
 
 - **View on the site**: Preview cards render from the `.excalidraw` source. Select a card for a full-size, read-only viewer with touch-friendly zoom and pan.
+- **Find diagrams**: Search titles and descriptions or filter by category on the gallery.
+- **Share diagrams**: Use **Copy link** in the viewer to share a direct link to a diagram.
 - **Download source**: Use the source link on a diagram card to save its `.excalidraw` file for editing.
 - **View or edit**: Open any `.excalidraw` file in the Excalidraw web app or VS Code extension.
 - **Export**: From Excalidraw, export to PNG or SVG for use in slide decks or other docs.

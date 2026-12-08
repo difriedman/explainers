@@ -5,7 +5,27 @@ import { fetchScene, loadExcalidraw } from "./excalidraw-runtime.js";
 const titleElement = document.querySelector("#diagram-title");
 const statusElement = document.querySelector("#viewer-status");
 const sourceLink = document.querySelector("#diagram-source");
+const shareButton = document.querySelector("#copy-diagram-link");
+const shareStatus = document.querySelector("#share-status");
 const file = new URLSearchParams(window.location.search).get("file");
+let shareStatusTimeout;
+
+shareButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    shareStatus.textContent = "Viewer link copied to clipboard.";
+  } catch (error) {
+    console.error("Could not copy the viewer link.", error);
+    shareStatus.textContent =
+      "Could not copy the link. Copy it from your browser's address bar.";
+  }
+
+  shareStatus.hidden = false;
+  window.clearTimeout(shareStatusTimeout);
+  shareStatusTimeout = window.setTimeout(() => {
+    shareStatus.hidden = true;
+  }, 4000);
+});
 
 function showError(error) {
   console.error("Could not load the Excalidraw viewer.", error);
@@ -29,6 +49,7 @@ async function startViewer() {
     sourceLink.href = sceneUrl.href;
     sourceLink.download = filename;
     sourceLink.hidden = false;
+    shareButton.hidden = false;
 
     const { Excalidraw } = await loadExcalidraw();
     const root = createRoot(document.querySelector("#excalidraw-root"));

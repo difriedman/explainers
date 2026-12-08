@@ -105,6 +105,101 @@ body {
   letter-spacing: -0.025em;
 }
 
+.gallery-tools {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.8fr);
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+  margin: 1.75rem 0 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.gallery-search {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.gallery-search label {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.gallery-search input {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.gallery-search input:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid rgba(20, 125, 131, 0.18);
+  outline-offset: 1px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.category-filter {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.category-filter:hover {
+  border-color: var(--accent);
+}
+
+.category-filter:focus-visible {
+  outline: 3px solid rgba(20, 125, 131, 0.35);
+  outline-offset: 2px;
+}
+
+.category-filter[aria-pressed="true"] {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.gallery-result-count,
+.gallery-empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.gallery-empty-state {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.readme-content tbody tr[hidden],
+.readme-content h3[hidden],
+.readme-content table[hidden] {
+  display: none;
+}
+
 .readme-content table {
   display: block;
   width: 100%;
@@ -274,7 +369,8 @@ body {
 
 .readme-content a:focus-visible,
 .page-header a:focus-visible,
-.diagram-viewer a:focus-visible {
+.diagram-viewer a:focus-visible,
+.diagram-viewer button:focus-visible {
   outline: 3px solid #e8a43a;
   outline-offset: 3px;
 }
@@ -289,7 +385,8 @@ body {
 }
 
 .diagram-viewer-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   min-width: 0;
   align-items: center;
   gap: 1rem;
@@ -307,7 +404,7 @@ body {
 }
 
 .diagram-viewer-header h1 {
-  flex: 1 1 auto;
+  grid-column: 2;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -326,6 +423,43 @@ body {
 
 .diagram-viewer-canvas > * {
   height: 100%;
+}
+
+.diagram-viewer-share {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.diagram-viewer-share:hover {
+  border-color: var(--accent);
+  background: #f3f8f8;
+}
+
+.diagram-viewer-share[hidden],
+.diagram-share-status[hidden] {
+  display: none;
+}
+
+.diagram-share-status {
+  position: fixed;
+  z-index: 1002;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  background: #132238;
+  box-shadow: 0 8px 24px rgba(19, 34, 56, 0.18);
+  color: #fff;
+  font-size: 0.9rem;
 }
 
 .diagram-viewer-status {
@@ -356,6 +490,10 @@ body {
   .readme-content tbody {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .gallery-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
@@ -382,8 +520,30 @@ body {
   }
 
   .diagram-viewer-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "back share source"
+      "title title title";
     gap: 0.65rem;
     padding: 0.65rem 0.75rem;
+  }
+
+  .diagram-viewer-back {
+    grid-area: back;
+  }
+
+  .diagram-viewer-header h1 {
+    grid-area: title;
+  }
+
+  .diagram-viewer-source {
+    grid-area: source;
+  }
+
+  .diagram-viewer-share {
+    grid-area: share;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
   }
 
   .diagram-viewer-back,
