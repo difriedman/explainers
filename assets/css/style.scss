@@ -119,6 +119,7 @@ body {
 
 .gallery-search {
   display: grid;
+  min-width: 0;
   gap: 0.4rem;
 }
 
@@ -129,6 +130,7 @@ body {
 }
 
 .gallery-search input {
+  box-sizing: border-box;
   width: 100%;
   min-height: 2.6rem;
   padding: 0.55rem 0.75rem;
