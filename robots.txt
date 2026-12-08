@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://difriedman.github.io/explainers/sitemap.xml

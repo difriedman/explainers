@@ -1,3 +1,12 @@
-title: Explainers
-description: Diagrams and presentation materials for Microsoft Fabric and Power BI.
+title: Microsoft Fabric and Power BI Explainers
+description: Visual guides to Microsoft Fabric and Power BI architecture, governance, security, networking, data engineering, capacity, and licensing.
+url: https://difriedman.github.io
+baseurl: /explainers
+lang: en-US
+author:
+  name: Dan Friedman
+  url: https://www.linkedin.com/in/difriedman/
 theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
